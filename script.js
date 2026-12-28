@@ -38,7 +38,7 @@ const PROJECT_DETAILS = {
   },
   twinkle: {
     badge: "Application Development",
-    title: "Twinkle — Alarm App",
+    title: "Twinkle — Smart Alarm App",
     summary:
       "A dedicated alarm and daily reminder application designed with a clean interface to help users configure schedules, manage recurring alerts, and stay on routine.",
     bullets: [
@@ -47,6 +47,54 @@ const PROJECT_DETAILS = {
       "Structured modular application logic for reliable alert state management.",
     ],
     tech: ["App Development", "UI / UX Design", "Scheduling Logic"],
+  },
+  rag: {
+    badge: "Generative AI · RAG",
+    title: "DocuMind RAG Knowledge Assistant",
+    summary:
+      "A Retrieval-Augmented Generation (RAG) assistant that indexes uploaded documents into semantic vector embeddings to answer questions accurately from retrieved source context.",
+    bullets: [
+      "Implemented text extraction, chunking, and vector embedding indexing for fast semantic retrieval.",
+      "Grounded LLM responses in retrieved document snippets to reduce hallucinations.",
+      "Exposed a clean web Q&A interface backed by a Python and Flask service.",
+    ],
+    tech: ["Python", "LLMs", "RAG", "Embeddings", "Flask"],
+  },
+  resumeCopilot: {
+    badge: "Generative AI · NLP",
+    title: "AI Career & Resume Copilot",
+    summary:
+      "A Generative AI web application that analyzes candidate resumes against target job descriptions to identify skill gaps and generate role-specific interview preparation.",
+    bullets: [
+      "Built structured prompt pipelines for ATS keyword alignment and bullet-point improvements.",
+      "Generated tailored technical and behavioral interview questions based on target role requirements.",
+      "Presented clear, scannable feedback in an intuitive web dashboard.",
+    ],
+    tech: ["Generative AI", "Prompt Engineering", "Python", "Web UI"],
+  },
+  codeReviewer: {
+    badge: "Generative AI · Agents",
+    title: "Gen AI Code Reviewer & Explainer",
+    summary:
+      "An LLM-powered developer assistant that reviews Java and Python code snippets to detect edge-case bugs, analyze time/space complexity, and propose clean refactors.",
+    bullets: [
+      "Designed multi-step review prompts checking correctness, readability, and edge cases.",
+      "Generated clear Big-O complexity explanations and step-by-step code walkthroughs.",
+      "Tailored for Java, Python, and frontend JavaScript workflows.",
+    ],
+    tech: ["Gen AI", "LLMs", "Python", "Java", "JavaScript"],
+  },
+  studyStudio: {
+    badge: "Generative AI · EdTech",
+    title: "AI Study Notes & Flashcard Studio",
+    summary:
+      "A Generative AI productivity app that transforms dense lecture notes and technical articles into concise summaries, key concepts, and interactive flashcards.",
+    bullets: [
+      "Enforced structured JSON output schemas for reliable flashcard and quiz generation.",
+      "Built an interactive study card UI for fast review and active recall.",
+      "Streamlined note-to-quiz workflows with Python backend processing.",
+    ],
+    tech: ["Generative AI", "Structured Output", "HTML/CSS/JS", "Python"],
   },
   attrition: {
     badge: "Machine Learning · Flask",
@@ -155,7 +203,7 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
   revealItems.forEach((el) => observer.observe(el));
 } else {
