@@ -1,37 +1,74 @@
 const PROJECT_DETAILS = {
+  food: {
+    badge: "Full Stack Web Application",
+    title: "Food Ordering Website",
+    summary:
+      "A complete online food ordering web application bridging an interactive multi-page frontend storefront with a Java Spring Boot backend for order processing.",
+    bullets: [
+      "Designed responsive Home, Menu, Cart, and Checkout pages using HTML5, CSS3, and JavaScript.",
+      "Implemented client-side interactive cart updates and form validation workflows.",
+      "Integrated frontend actions with Java Spring Boot backend endpoints for end-to-end order processing.",
+    ],
+    tech: ["HTML5", "CSS3", "JavaScript", "Java Spring Boot"],
+    repoUrl: "https://github.com/Sakshi-Dwivedi01/food_ordering_website",
+  },
+  objectDetection: {
+    badge: "Deep Learning · Computer Vision",
+    title: "Object Detection System",
+    summary:
+      "A Deep Learning computer vision project built to detect, localize, and classify objects within visual inputs through an end-to-end neural network inference pipeline.",
+    bullets: [
+      "Structured image preprocessing and input normalization for consistent object detection.",
+      "Applied deep learning detection models for bounding-box localization and multi-class recognition.",
+      "Organized clean evaluation workflows to inspect predicted labels and visual detection outputs.",
+    ],
+    tech: ["Python", "Deep Learning", "TensorFlow", "Computer Vision"],
+  },
+  fogVision: {
+    badge: "Computer Vision System",
+    title: "Smart Fog Vision System",
+    summary:
+      "An intelligent computer vision enhancement system designed to improve scene visibility, contrast, and structural clarity in foggy or low-visibility environments.",
+    bullets: [
+      "Targeted visibility degradation caused by fog and atmospheric haze in image frames.",
+      "Built an automated vision enhancement pipeline to recover contrast and foreground details.",
+      "Designed to support clearer perception for low-visibility monitoring and assistance use cases.",
+    ],
+    tech: ["Python", "Computer Vision", "Image Processing", "AI / ML"],
+  },
+  twinkle: {
+    badge: "Application Development",
+    title: "Twinkle — Alarm App",
+    summary:
+      "A dedicated alarm and daily reminder application designed with a clean interface to help users configure schedules, manage recurring alerts, and stay on routine.",
+    bullets: [
+      "Implemented core alarm creation, editing, toggle, and scheduling workflows.",
+      "Focused on clarity, minimal friction, and responsive user feedback across time settings.",
+      "Structured modular application logic for reliable alert state management.",
+    ],
+    tech: ["App Development", "UI / UX Design", "Scheduling Logic"],
+  },
   attrition: {
-    badge: "Machine Learning & Flask",
+    badge: "Machine Learning · Flask",
     title: "Employee Attrition Prediction System",
     summary:
-      "An end-to-end Machine Learning solution designed to predict whether an employee is likely to leave an organization based on HR attributes, helping teams make proactive retention decisions.",
+      "An end-to-end Machine Learning application predicting whether an employee is likely to leave an organization, deployed through a Flask web interface.",
     bullets: [
       "Implemented Logistic Regression for binary attrition classification on employee HR data.",
-      "Executed data preprocessing, categorical feature encoding, feature scaling, and model evaluation.",
-      "Selected the best-performing model and deployed it through an interactive Flask-based web application.",
+      "Executed data preprocessing, feature encoding, scaling, and model evaluation.",
+      "Deployed the best-performing model through a Flask-based web application.",
     ],
     tech: ["Python", "Scikit-learn", "TensorFlow", "Flask", "Pandas"],
   },
-  food: {
-    badge: "Java Full Stack",
-    title: "Food Ordering Website",
-    summary:
-      "A responsive full-stack online food ordering application featuring an intuitive customer storefront backed by Java Spring Boot order-processing services.",
-    bullets: [
-      "Built responsive web pages for Home, Menu, Cart, and Checkout flows using HTML, CSS, and JavaScript.",
-      "Implemented interactive client-side cart state updates and form validation in JavaScript.",
-      "Integrated the frontend storefront with a Java Spring Boot backend for end-to-end order processing.",
-    ],
-    tech: ["HTML", "CSS", "JavaScript", "Java Spring Boot"],
-  },
   quiz: {
-    badge: "Core Java & OOP",
+    badge: "Core Java · OOP",
     title: "Java Quiz Game",
     summary:
-      "A structured console-based quiz application written in Core Java that demonstrates Object-Oriented Programming and practical use of the Java Collections Framework.",
+      "A structured console-based quiz application in Core Java applying Object-Oriented Programming and the Java Collections Framework.",
     bullets: [
-      "Designed modular quiz entities and question banks applying OOP principles.",
-      "Leveraged the Java Collections Framework to manage questions, options, and user responses.",
-      "Implemented multiple-choice question delivery and automated score calculation.",
+      "Organized multiple-choice questions and user state using the Java Collections Framework.",
+      "Applied OOP principles for modular, maintainable application design.",
+      "Implemented interactive quiz progression and automated score calculation.",
     ],
     tech: ["Core Java", "Collections Framework", "OOP"],
   },
@@ -43,7 +80,7 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-// Theme toggle with localStorage persistence
+// Theme toggle
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
@@ -76,17 +113,66 @@ if (navToggle && navLinks) {
   });
 }
 
-// Project category filtering
+// Scroll progress bar & active navigation highlight
+const scrollProgress = document.getElementById("scrollProgress");
+const navAnchors = document.querySelectorAll(".nav-links a[data-nav]");
+const trackedSections = Array.from(navAnchors)
+  .map((a) => document.getElementById(a.dataset.nav))
+  .filter(Boolean);
+
+function updateScrollUI() {
+  if (scrollProgress) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+    scrollProgress.style.width = `${pct}%`;
+  }
+
+  let currentId = "";
+  const offset = 140;
+  for (const sec of trackedSections) {
+    if (window.scrollY >= sec.offsetTop - offset) {
+      currentId = sec.id;
+    }
+  }
+
+  navAnchors.forEach((a) => {
+    a.classList.toggle("active", a.dataset.nav === currentId);
+  });
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
+
+// Reveal animations
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  revealItems.forEach((el) => observer.observe(el));
+} else {
+  revealItems.forEach((el) => el.classList.add("is-visible"));
+}
+
+// Project filtering
 const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+const projectCards = document.querySelectorAll(".featured-grid .project-card");
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const filter = btn.dataset.filter;
     filterButtons.forEach((b) => {
-      const isSelected = b === btn;
-      b.classList.toggle("active", isSelected);
-      b.setAttribute("aria-selected", String(isSelected));
+      const selected = b === btn;
+      b.classList.toggle("active", selected);
+      b.setAttribute("aria-selected", String(selected));
     });
 
     projectCards.forEach((card) => {
@@ -104,6 +190,8 @@ const modalTitle = document.getElementById("modalTitle");
 const modalSummary = document.getElementById("modalSummary");
 const modalBullets = document.getElementById("modalBullets");
 const modalTech = document.getElementById("modalTech");
+const modalRepoWrap = document.getElementById("modalRepoWrap");
+const modalRepoLink = document.getElementById("modalRepoLink");
 
 function openProjectModal(key) {
   const data = PROJECT_DETAILS[key];
@@ -126,6 +214,15 @@ function openProjectModal(key) {
     span.textContent = item;
     modalTech.appendChild(span);
   });
+
+  if (modalRepoWrap && modalRepoLink) {
+    if (data.repoUrl) {
+      modalRepoLink.href = data.repoUrl;
+      modalRepoWrap.hidden = false;
+    } else {
+      modalRepoWrap.hidden = true;
+    }
+  }
 
   modal.hidden = false;
   document.body.style.overflow = "hidden";
@@ -166,9 +263,9 @@ if (copyEmailBtn) {
     const email = copyEmailBtn.dataset.copy;
     try {
       await navigator.clipboard.writeText(email);
-      copyEmailBtn.textContent = "Copied!";
+      copyEmailBtn.textContent = "Copied to Clipboard!";
       setTimeout(() => {
-        copyEmailBtn.textContent = "Copy Email";
+        copyEmailBtn.textContent = "Copy Email Address";
       }, 2000);
     } catch {
       copyEmailBtn.textContent = email;
